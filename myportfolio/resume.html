@@ -1,608 +1,72 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tee Yu Cheng - Resume</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Calibri', 'Arial', sans-serif;
-            line-height: 1.4;
-            color: #000;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            padding: 20px;
-            position: relative;
-            overflow-x: hidden;
-        }
-
-        /* Ocean Bubble Animation */
-        @media screen {
-            body::before {
-                content: '';
-                position: fixed;
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 100%;
-                background: linear-gradient(135deg, 
-                    rgba(102, 126, 234, 0.8) 0%, 
-                    rgba(118, 75, 162, 0.8) 100%);
-                z-index: -2;
-            }
-
-            .bubble {
-                position: fixed;
-                border-radius: 50%;
-                opacity: 0.6;
-                background: radial-gradient(circle at 30% 30%, 
-                    rgba(255, 255, 255, 0.8), 
-                    rgba(255, 255, 255, 0.2));
-                animation: float-up linear infinite;
-                z-index: -1;
-            }
-
-            .bubble:nth-child(1) { width: 30px; height: 30px; left: 10%; animation-duration: 8s; animation-delay: 0s; }
-            .bubble:nth-child(2) { width: 20px; height: 20px; left: 20%; animation-duration: 6s; animation-delay: 1s; }
-            .bubble:nth-child(3) { width: 40px; height: 40px; left: 30%; animation-duration: 10s; animation-delay: 2s; }
-            .bubble:nth-child(4) { width: 15px; height: 15px; left: 40%; animation-duration: 7s; animation-delay: 0.5s; }
-            .bubble:nth-child(5) { width: 25px; height: 25px; left: 50%; animation-duration: 9s; animation-delay: 1.5s; }
-            .bubble:nth-child(6) { width: 35px; height: 35px; left: 60%; animation-duration: 11s; animation-delay: 0.8s; }
-            .bubble:nth-child(7) { width: 18px; height: 18px; left: 70%; animation-duration: 8s; animation-delay: 2.2s; }
-            .bubble:nth-child(8) { width: 22px; height: 22px; left: 80%; animation-duration: 6s; animation-delay: 1.8s; }
-            .bubble:nth-child(9) { width: 28px; height: 28px; left: 90%; animation-duration: 9s; animation-delay: 0.3s; }
-            .bubble:nth-child(10) { width: 16px; height: 16px; left: 15%; animation-duration: 7s; animation-delay: 2.5s; }
-
-            @keyframes float-up {
-                0% {
-                    bottom: -100px;
-                    transform: translateX(0px) rotate(0deg);
-                    opacity: 0;
-                }
-                10% {
-                    opacity: 0.6;
-                }
-                90% {
-                    opacity: 0.6;
-                }
-                100% {
-                    bottom: 100vh;
-                    transform: translateX(-20px) rotate(360deg);
-                    opacity: 0;
-                }
-            }
-        }
-
-        .resume-container {
-            max-width: 850px;
-            margin: 0 auto;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            padding: 40px 50px;
-            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
-            border-radius: 15px;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            position: relative;
-            z-index: 1;
-        }
-
-        /* Header */
-        .header {
-            text-align: center;
-            margin-bottom: 20px;
-            border-bottom: 2px solid #000;
-            padding-bottom: 10px;
-        }
-
-        .header h1 {
-            font-size: 28px;
-            font-weight: bold;
-            margin-bottom: 5px;
-        }
-
-        .contact-info {
-            font-size: 11px;
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-
-        /* Section Titles */
-        .section {
-            margin-bottom: 18px;
-        }
-
-        .section-title {
-            font-size: 16px;
-            font-weight: bold;
-            text-transform: uppercase;
-            border-bottom: 1.5px solid #000;
-            padding-bottom: 3px;
-            margin-bottom: 10px;
-        }
-
-        /* Summary */
-        .summary {
-            font-size: 11px;
-            text-align: justify;
-        }
-
-        /* Experience & Education */
-        .entry {
-            margin-bottom: 12px;
-            font-size: 11px;
-        }
-
-        .entry-header {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 3px;
-        }
-
-        .entry-title {
-            font-weight: bold;
-            font-size: 14px;
-        }
-
-        .entry-subtitle {
-            font-style: italic;
-            margin-bottom: 3px;
-        }
-
-        .entry-description {
-            font-weight: normal;
-            font-size:10px;
-        }
-
-        .entry-date {
-            font-style: italic;
-            white-space: nowrap;
-        }
-
-        .entry ul {
-            margin-left: 20px;
-            margin-top: 5px;
-        }
-
-        .entry li {
-            margin-bottom: 3px;
-        }
-
-        /* Skills */
-        .skills-grid {
-            font-size: 11px;
-        }
-
-        .skill-item {
-            margin-bottom: 3px;
-        }
-
-        .skill-label {
-            font-weight: bold;
-        }
-
-        /* Download Button */
-        .download-btn {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
-            color: white;
-            border: none;
-            padding: 12px 20px;
-            cursor: pointer;
-            border-radius: 25px;
-            font-size: 14px;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
-            z-index: 1000;
-            animation: pulse-glow 2s ease-in-out infinite alternate;
-            border: 2px solid rgba(255, 255, 255, 0.3);
-        }
-
-        .download-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.6);
-            background: linear-gradient(135deg, #ff5252 0%, #e84118 100%);
-        }
-
-        .download-btn:active {
-            transform: translateY(0);
-        }
-
-        .download-icon {
-            font-size: 16px;
-        }
-
-        /* Another Format Button */
-        .format-btn {
-            position: fixed;
-            top: 80px;
-            right: 20px;
-            background: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%);
-            color: white;
-            border: none;
-            padding: 12px 20px;
-            cursor: pointer;
-            border-radius: 25px;
-            font-size: 14px;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(78, 205, 196, 0.4);
-            z-index: 1000;
-            border: 2px solid rgba(255, 255, 255, 0.3);
-            text-decoration: none;
-        }
-
-        .format-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(78, 205, 196, 0.6);
-            background: linear-gradient(135deg, #26d0ce 0%, #2c8d82 100%);
-        }
-
-        .format-btn:active {
-            transform: translateY(0);
-        }
-
-        .format-icon {
-            font-size: 16px;
-        }
-
-        @keyframes pulse-glow {
-            0% {
-                box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
-            }
-            100% {
-                box-shadow: 0 4px 20px rgba(255, 107, 107, 0.6);
-            }
-        }
-
-        /* Mobile responsive */
-        @media (max-width: 768px) {
-            .download-btn {
-                top: 10px;
-                right: 10px;
-                padding: 10px 16px;
-                font-size: 12px;
-            }
-            .format-btn {
-                top: 60px;
-                right: 10px;
-                padding: 10px 16px;
-                font-size: 12px;
-            }
-        }
-
-        /* Print Styles */
-        @media print {
-            body {
-                background: white;
-                padding: 0;
-                font-size: 10px;
-                margin: 0;
-                line-height: 1.3;
-            }
-
-            .resume-container {
-                box-shadow: none;
-                padding: 0;
-                max-width: 100%;
-                margin: 0;
-                width: 100%;
-            }
-
-            .download-btn {
-                display: none;
-            }
-
-            .format-btn {
-                display: none;
-            }
-
-            .header {
-                margin-bottom: 12px;
-                padding-bottom: 8px;
-            }
-
-            .header h1 {
-                font-size: 22px;
-                margin-bottom: 4px;
-            }
-
-            .contact-info {
-                font-size: 10px;
-                gap: 10px;
-            }
-
-            .section {
-                margin-bottom: 10px;
-            }
-
-            .section-title {
-                font-size: 12px;
-                margin-bottom: 6px;
-                padding-bottom: 2px;
-            }
-
-            .summary {
-                font-size: 10px;
-                line-height: 1.3;
-            }
-
-            .entry {
-                margin-bottom: 8px;
-                font-size: 10px;
-                page-break-inside: avoid;
-            }
-
-            .entry-title {
-                font-size: 11px;
-            }
-
-            .entry ul {
-                margin-left: 15px;
-                margin-top: 3px;
-            }
-
-            .entry li {
-                margin-bottom: 2px;
-                line-height: 1.25;
-            }
-
-            .skills-grid {
-                font-size: 10px;
-            }
-
-            .skill-item {
-                margin-bottom: 2px;
-                line-height: 1.3;
-            }
-        }
-
-        @page {
-            margin: 0.3in;
-            size: A4;
-        }
-    </style>
-</head>
-<body>
-    <!-- Ocean Bubbles -->
-    <div class="bubble"></div>
-    <div class="bubble"></div>
-    <div class="bubble"></div>
-    <div class="bubble"></div>
-    <div class="bubble"></div>
-    <div class="bubble"></div>
-    <div class="bubble"></div>
-    <div class="bubble"></div>
-    <div class="bubble"></div>
-    <div class="bubble"></div>
-    
-    <div class="resume-container">
-        <!-- Header -->
-        <div class="header">
-            <h1>TEE YU CHENG</h1>
-            <div class="contact-info">
-                <span><i class="fas fa-envelope"></i> <a href="mailto:teeyucheng.sg@gmail.com" style="color: inherit; text-decoration: none;">teeyucheng.sg@gmail.com</a></span>
-                <span>|</span>
-                <span><i class="fas fa-phone"></i> <a href="tel:+6581279748" style="color: inherit; text-decoration: none;">+65 81279748</a></span>
-                <span>|</span>
-                <span><i class="fab fa-linkedin"></i> <a href="https://linkedin.com/in/teeyucheng" target="_blank" style="color: inherit; text-decoration: none;">linkedin.com/in/teeyucheng</a></span>
-                <span>|</span>
-                <span><i class="fas fa-globe"></i> <a href="https://ninguest.github.io/myportfolio" target="_blank" style="color: inherit; text-decoration: none;">ninguest.github.io/myportfolio</a></span>
-            </div>
-        </div>
-
-        <!-- Summary -->
-        <div class="section">
-            <div class="section-title">Summary</div>
-            <p class="summary">
-                <strong>ASEAN Scholarship recipient</strong> and Computing Science graduate from the Singapore Institute of Technology & University of Glasgow. Software Engineer with expertise in <strong>Full-Stack Development</strong> (Svelte, NestJS, React, Python) and <strong>GenAI & Automation Systems</strong>. Proven track record in delivering scalable enterprise solutions ranging from real-time operational reporting platforms to GenAI desktop assistants.
-            </p>
-        </div>
-
-        <!-- Experience -->
-        <div class="section">
-            <div class="section-title">Experience</div>
-            
-            <div class="entry">
-                <div class="entry-header">
-                    <div>
-                        <div class="entry-title">Software Engineer</div>
-                        <div class="entry-subtitle">ST Engineering, Singapore</div>
-                    </div>
-                    <div class="entry-date">Jun 2026 - Present</div>
-                </div>
-                <ul>
-                    <li>Collaborated in an engineering team to build and maintain an enterprise full-stack operational reporting platform, modernizing data management and incident workflow processes.</li>
-                    <li>Developed responsive, high-performance user interfaces and interactive real-time dashboards using <strong>Svelte</strong> and <strong>TypeScript</strong>.</li>
-                    <li>Designed and implemented modular RESTful APIs and backend services with <strong>NestJS</strong> (Node.js) to support data ingestion, reporting workflows, and secure database operations.</li>
-                </ul>
-            </div>
-
-            <div class="entry">
-                <div class="entry-header">
-                    <div>
-                        <div class="entry-title">Intern, Software Engineer</div>
-                        <div class="entry-subtitle">MXHL PTE. LTD (uParcel), Singapore</div>
-                    </div>
-                    <div class="entry-date">Sep 2025 - Apr 2026</div>
-                </div>
-                <ul>
-                    <li>Performed critical system upgrades and resolved dependency compatibility issues within the core Python-based web application to improve security, stability and performance for logistics operations.</li>
-                    <li>Proactively identified and resolved system bugs to maintain core system stability, preventing operational downtime during high-traffic logistics cycles.</li>
-                    <li>Architected and implemented a digital invoicing module within the core Python-based web application to transition the financial workflow from manual paper-based processes to an automated digital format.</li>
-                </ul>
-            </div>
-
-            <div class="entry">
-                <div class="entry-header">
-                    <div>
-                        <div class="entry-title">Intern, Software Programming</div>
-                        <div class="entry-subtitle">Frontier Force Technology Pte Ltd, Singapore</div>
-                    </div>
-                    <div class="entry-date">Apr 2021 - Jul 2021</div>
-                </div>
-                <ul>
-                    <li>Developed a desktop application using Electron.js and built a mobile Android application using React Native framework which translated functional requirements into deployable features, contributing to the launch of stable software versions for both desktop and mobile users.</li>
-                </ul>
-            </div>
-
-            <div class="entry">
-                <div class="entry-header">
-                    <div>
-                        <div class="entry-title">Intern, IT Support & Helpdesk</div>
-                        <div class="entry-subtitle">Engineering Good, Singapore</div>
-                    </div>
-                    <div class="entry-date">Sep 2020 - Mar 2021</div>
-                </div>
-                <ul>
-                    <li>Maintained a high standard of quality for donated devices and managed hardware setup, OS installations and system configuration while providing technical troubleshooting support to beneficiaries.</li>
-                    <li>Improved the efficiency of the refurbishment process to prepare donated devices for those in need by developing a custom PC application to automate laptop repair workflows and streamline the labeling process.</li>
-                </ul>
-            </div>
-        </div>
-
-        <!-- Education -->
-        <div class="section">
-            <div class="section-title">Education</div>
-            
-            <div class="entry">
-                <div class="entry-header">
-                    <div>
-                        <div class="entry-title">BSc. (Hons) Computing Science <span class="entry-description">[GPA: 3.89/5.00 with ASEAN Scholarship]</span></div>
-                        <div class="entry-subtitle">Singapore Institute of Technology & University of Glasgow (Joint Programme)</div>
-                    </div>
-                    <div class="entry-date">Aug 2023 - May 2026</div>
-                </div>
-            </div>
-
-            <div class="entry">
-                <div class="entry-header">
-                    <div>
-                        <div class="entry-title">Diploma in Electronics and Computer Engineering <span class="entry-description">[GPA: 3.65/4.00]</span></div>
-                        <div class="entry-subtitle">Ngee Ann Polytechnic, Singapore</div>
-                    </div>
-                    <div class="entry-date">Apr 2018 - May 2021</div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Projects -->
-        <div class="section">
-            <div class="section-title">Projects</div>
-            
-            <div class="entry">
-                <div class="entry-header">
-                    <div>
-                        <div class="entry-title">SmartAdmin: GenAI Delivery Service Assistant</div>
-                        <div class="entry-subtitle">Industry Capstone Project - MXHL PTE. LTD (uParcel)</div>
-                    </div>
-                    <div class="entry-date">Sep 2025 - Apr 2026</div>
-                </div>
-                <ul>
-                    <li>Developed a full-stack GenAI assistant to solve the bottleneck of manual unstructured customer support requests within high-volume logistics operations.</li>
-                    <li>Architected a GenAI-powered desktop application using Electron.js, integrating a Retrieval-Augmented Generation (RAG) system via LanceDB for enhanced contextual understanding into the core LLM engine.</li>
-                    <li>Engineered a Playwright-driven Robotic Process Automation (RPA) framework to execute browser-based workflows, implementing Human-in-the-Loop (HITL) safeguards, real-time monitoring and comprehensive audit trails.</li>
-                    <li>Successfully automated support task processing with a focus on AI safety and reliability, establishing a robust, auditable deployment system that significantly improved operational efficiency and reduced human error in live logistics environments.</li>
-                </ul>
-            </div>
-
-            <div class="entry">
-                <div class="entry-header">
-                    <div>
-                        <div class="entry-title">Smart Agricultural System - IoT Solution for Small-Scale Farming</div>
-                        <div class="entry-subtitle">University Project - Low-Cost Agriculture Automation</div>
-                    </div>
-                    <div class="entry-date">Apr 2025</div>
-                </div>
-                <ul>
-                    <li>Developed a low-cost, automated environmental monitoring and crop management system to optimize resource usage and improve yield for small-scale agriculture.</li>
-                    <li>Engineered a distributed IoT architecture using a Raspberry Pi 4 as central Node.js server and multiple Raspberry Pi Pico microcontrollers to interface 7+ specialized sensors (spectrometer, soil moisture, air quality) and actuators (PWM fans, RGB LED lighting, water pumps).</li>
-                    <li>Implemented a robust communication layer using Bluetooth & MQTT protocols and REST APIs, while building a real-time web dashboard for remote monitoring and rule-based conditional automation.</li>
-                    <li>Created a modular, secure, and production-ready precision agriculture system that reduced manual labor through automated scheduling and data-driven irrigation, demonstrating the ability to bridge embedded systems with web-scale software.</li>
-                </ul>
-            </div>
-
-            <div class="entry">
-                <div class="entry-header">
-                    <div>
-                        <div class="entry-title">EGAPPBox: Automated Refurbishment & Asset Tracking Tool</div>
-                        <div class="entry-subtitle">Diploma Internship Project - Engineering Good Ltd</div>
-                    </div>
-                    <div class="entry-date">Dec 2020 - Mar 2021</div>
-                </div>
-                <ul>
-                    <li>Developed a cross-platform desktop application using Electron.js and Node.js for the "Computer Against Covid" program, automatically detecting the host OS (macOS/Windows) to calibrate hardware diagnostics and form generation.</li>
-                    <li>Engineered a cloud-native backend integration that offloads hardware metadata (model/serial numbers) directly to MongoDB and Google Sheets, enabling real-time remote tracking and automated PDF generation for audit compliance.</li>
-                    <li>Significantly reduced manual data entry and improved asset transparency, standardizing the refurbishment lifecycle so the Tech Team could track laptop locations and technical status remotely in real time.</li>
-                </ul>
-            </div>
-        </div>
-
-            <!-- <div class="entry">
-                <p style="font-style: italic; font-size: 11px;">
-                    Additional projects including EGAPPBox, Navigating Nature, USI Community Fridges, and more can be found at 
-                    <a href="https://ninguest.github.io/myportfolio" target="_blank" style="color: inherit; text-decoration: underline;">ninguest.github.io/myportfolio</a>
-                </p>
-            </div> -->
-
-        <!-- Skills -->
-        <div class="section">
-            <div class="section-title">Skills</div>
-            <div class="skills-grid">
-                
-                <div class="skill-item">
-                    <span class="skill-label">Programming Languages:</span>
-                    Python, JavaScript, TypeScript, Java, C/C++, Kotlin, HTML/CSS
-                </div>
-
-                <div class="skill-item">
-                    <span class="skill-label">Frameworks & Libraries:</span>
-                    Svelte, NestJS, React, React Native, Electron.js, Next.js, Node.js, Express, Flask, Django, Spring Boot
-                </div>
-
-                <div class="skill-item">
-                    <span class="skill-label">Databases & Tools:</span>
-                    PostgreSQL, MySQL, MongoDB, LanceDB, Redis, Docker, Git/GitHub, REST APIs, RAG, RPA, MQTT, Linux
-                </div>
-
-                <div class="skill-item">
-                    <span class="skill-label">Languages:</span>
-                    English, Chinese (Mandarin), Malay
-                </div>
-                
-            </div>
-        </div>
-
-        
-    </div>
-
-    <!-- Download Button -->
-    <button class="download-btn" onclick="window.print()" title="Download Resume as PDF">
-        <i class="fas fa-download download-icon"></i>
-        Download PDF
-    </button>
-
-    <!-- Another Format Button -->
-    <!-- <a href="./resume-b.html" class="format-btn" title="View Another Resume Format">
-        <i class="fas fa-file-alt format-icon"></i>
-        View Another Format
-    </a> -->
-</body>
+<!doctype html>
+<html lang="en" class="dark scroll-smooth">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="icon" type="image/png" sizes="32x32" href="./favicon/favicon-32x32.png" />
+		<link rel="icon" type="image/png" sizes="16x16" href="./favicon/favicon-16x16.png" />
+		<link rel="apple-touch-icon" sizes="180x180" href="./favicon/apple-icon-180x180.png" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+			rel="stylesheet"
+		/>
+		<script>
+			(function () {
+				try {
+					const saved = localStorage.getItem('theme');
+					if (saved === 'light') {
+						document.documentElement.classList.remove('dark');
+					} else {
+						document.documentElement.classList.add('dark');
+					}
+				} catch (e) {}
+			})();
+		</script>
+		<link href="./app/immutable/entry/start.LI0QWO25.js" rel="modulepreload">
+		<link href="./app/immutable/chunks/B_pPQ_6z.js" rel="modulepreload">
+		<link href="./app/immutable/chunks/DYCrBdGC.js" rel="modulepreload">
+		<link href="./app/immutable/chunks/DaoFR0DN.js" rel="modulepreload">
+		<link href="./app/immutable/entry/app.BlR85Pw0.js" rel="modulepreload">
+		<link href="./app/immutable/chunks/Hm21pFOT.js" rel="modulepreload">
+		<link href="./app/immutable/chunks/DXDVxfC1.js" rel="modulepreload">
+		<link href="./app/immutable/chunks/DGXo5NMU.js" rel="modulepreload">
+		<link href="./app/immutable/chunks/CUAqbqx0.js" rel="modulepreload">
+		<link href="./app/immutable/nodes/0.BGUlrVZg.js" rel="modulepreload">
+		<link href="./app/immutable/nodes/3.DqV2Xoki.js" rel="modulepreload">
+		<link href="./app/immutable/chunks/Cbd_RYjd.js" rel="modulepreload">
+		<!--1mijfb4--><meta name="description" content="Resume of Tee Yu Cheng, Software Engineer."/><!----><title>Tee Yu Cheng — Resume</title>
+		<link href="./app/immutable/assets/0.N9zeudQt.css" rel="stylesheet">
+	</head>
+	<body
+		data-sveltekit-preload-data="hover"
+		class="bg-slate-50 text-slate-900 antialiased selection:bg-cyan-500/30 selection:text-cyan-200 dark:bg-[#070b14] dark:text-slate-100"
+	>
+		<div style="display: contents"><!--[--><!--[0--><!--[--><!--[--><div class="min-h-screen bg-slate-100 px-3 py-6 sm:px-6 sm:py-10 print:bg-white print:p-0 dark:bg-[#070b14]"><div class="mx-auto mb-5 flex max-w-[850px] items-center justify-between gap-3 print:hidden"><a href="./" class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 shadow-sm transition-colors hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-icon lucide lucide-arrow-left h-4 w-4"><!--[--><!----><path d="m12 19-7-7 7-7"><!----></path><!----><!----><path d="M19 12H5"><!----></path><!----><!--]--><!--[--><!--[--><!--]--><!--]--></svg><!----> Back to Portfolio</a> <button class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 px-4 py-2 text-xs font-semibold text-white shadow-md shadow-cyan-500/20 transition-all hover:shadow-cyan-500/35"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-icon lucide lucide-download h-4 w-4"><!--[--><!----><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"><!----></path><!----><!----><polyline points="7 10 12 15 17 10"><!----></polyline><!----><!----><line x1="12" x2="12" y1="15" y2="3"><!----></line><!----><!--]--><!--[--><!--[--><!--]--><!--]--></svg><!----> Download PDF</button></div> <article class="mx-auto max-w-[850px] rounded-2xl bg-white p-6 text-black shadow-xl sm:p-10 print:max-w-none print:rounded-none print:p-0 print:shadow-none" style="font-family: Calibri, Arial, sans-serif;"><header class="border-b-2 border-black pb-2.5 text-center"><h1 class="text-2xl font-bold tracking-wide uppercase sm:text-3xl print:text-2xl">Tee Yu Cheng</h1> <div class="mt-1.5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] text-slate-800 print:text-[10px]"><a href="mailto:teeyucheng.sg@gmail.com" class="inline-flex items-center gap-1 hover:underline"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-icon lucide lucide-mail h-3 w-3"><!--[--><!----><rect width="20" height="16" x="2" y="4" rx="2"><!----></rect><!----><!----><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"><!----></path><!----><!--]--><!--[--><!--[--><!--]--><!--]--></svg><!----> teeyucheng.sg@gmail.com</a> <span>|</span> <a href="tel:+6581279748" class="inline-flex items-center gap-1 hover:underline"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-icon lucide lucide-phone h-3 w-3"><!--[--><!----><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"><!----></path><!----><!--]--><!--[--><!--[--><!--]--><!--]--></svg><!----> +65 81279748</a> <span>|</span> <a href="https://www.linkedin.com/in/teeyucheng/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 hover:underline"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-icon lucide lucide-linkedin h-3 w-3"><!--[--><!----><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"><!----></path><!----><!----><rect width="4" height="12" x="2" y="9"><!----></rect><!----><!----><circle cx="4" cy="4" r="2"><!----></circle><!----><!--]--><!--[--><!--[--><!--]--><!--]--></svg><!----> linkedin.com/in/teeyucheng</a> <span>|</span> <a href="https://ninguest.github.io/myportfolio" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 hover:underline"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-icon lucide lucide-globe h-3 w-3"><!--[--><!----><circle cx="12" cy="12" r="10"><!----></circle><!----><!----><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"><!----></path><!----><!----><path d="M2 12h20"><!----></path><!----><!--]--><!--[--><!--[--><!--]--><!--]--></svg><!----> ninguest.github.io/myportfolio</a></div></header> <section class="mt-4 print:mt-3"><h2 class="border-b border-black pb-0.5 text-sm font-bold tracking-wide uppercase print:text-xs">Summary</h2> <p class="mt-1.5 text-justify text-[11px] leading-snug print:text-[10px]">ASEAN Scholarship recipient and Computing Science graduate from the Singapore Institute of Technology &amp; University of Glasgow. Software Engineer with expertise in Full-Stack Development (Svelte, NestJS, React, Python) and GenAI &amp; Automation Systems. Proven track record in delivering scalable enterprise solutions ranging from real-time operational reporting platforms to GenAI desktop assistants.</p></section> <section class="mt-4 print:mt-3"><h2 class="border-b border-black pb-0.5 text-sm font-bold tracking-wide uppercase print:text-xs">Experience</h2> <div class="mt-2 space-y-3 print:space-y-2"><!--[--><div class="break-inside-avoid text-[11px] print:text-[10px]"><div class="flex flex-wrap items-baseline justify-between gap-2"><div><span class="text-[13px] font-bold print:text-[11px]">Software Engineer</span> <div class="italic">ST Engineering, Singapore</div></div> <span class="whitespace-nowrap italic">Jun 2026 – Present</span></div> <ul class="mt-1 list-disc space-y-0.5 pl-5 leading-snug"><!--[--><li>Collaborated in an engineering team to build and maintain an enterprise full-stack operational reporting platform, modernizing data management and incident workflow processes.</li><li>Developed responsive, high-performance user interfaces and interactive real-time dashboards using Svelte and TypeScript.</li><li>Designed and implemented modular RESTful APIs and backend services with NestJS (Node.js) to support data ingestion, reporting workflows, and secure database operations.</li><!--]--></ul></div><div class="break-inside-avoid text-[11px] print:text-[10px]"><div class="flex flex-wrap items-baseline justify-between gap-2"><div><span class="text-[13px] font-bold print:text-[11px]">Software Engineer Intern</span> <div class="italic">MXHL PTE. LTD (uParcel), Singapore</div></div> <span class="whitespace-nowrap italic">Sep 2025 – Apr 2026</span></div> <ul class="mt-1 list-disc space-y-0.5 pl-5 leading-snug"><!--[--><li>Performed critical system upgrades and resolved dependency compatibility issues within the core Python-based web application to improve security, stability, and performance for logistics operations.</li><li>Proactively identified and resolved system bugs to maintain core system stability, preventing operational downtime during high-traffic logistics cycles.</li><li>Architected and implemented a digital invoicing module within the core Python-based web application to transition the financial workflow from manual paper-based processes to an automated digital format.</li><!--]--></ul></div><div class="break-inside-avoid text-[11px] print:text-[10px]"><div class="flex flex-wrap items-baseline justify-between gap-2"><div><span class="text-[13px] font-bold print:text-[11px]">Software Programming Intern</span> <div class="italic">Frontier Force Technology Pte Ltd, Singapore</div></div> <span class="whitespace-nowrap italic">Apr 2021 – Jul 2021</span></div> <ul class="mt-1 list-disc space-y-0.5 pl-5 leading-snug"><!--[--><li>Developed a desktop application using Electron.js and built a mobile Android application using the React Native framework, translating functional requirements into deployable features and contributing to stable software launches.</li><!--]--></ul></div><div class="break-inside-avoid text-[11px] print:text-[10px]"><div class="flex flex-wrap items-baseline justify-between gap-2"><div><span class="text-[13px] font-bold print:text-[11px]">IT Support &amp; Helpdesk Intern</span> <div class="italic">Engineering Good, Singapore</div></div> <span class="whitespace-nowrap italic">Sep 2020 – Mar 2021</span></div> <ul class="mt-1 list-disc space-y-0.5 pl-5 leading-snug"><!--[--><li>Maintained a high standard of quality for donated devices and managed hardware setup, OS installations, and system configuration while providing technical troubleshooting support to beneficiaries.</li><li>Improved refurbishment efficiency by developing a custom PC application to automate laptop repair workflows and streamline the labeling process.</li><!--]--></ul></div><!--]--></div></section> <section class="mt-4 print:mt-3"><h2 class="border-b border-black pb-0.5 text-sm font-bold tracking-wide uppercase print:text-xs">Education</h2> <div class="mt-2 space-y-2 print:space-y-1.5"><!--[--><div class="break-inside-avoid text-[11px] print:text-[10px]"><div class="flex flex-wrap items-baseline justify-between gap-2"><div><span class="text-[13px] font-bold print:text-[11px]">BSc. (Hons) Computing Science</span> <span class="ml-1 text-[10px] font-normal">[GPA: 3.89/5.00 • ASEAN Scholarship]</span> <div class="italic">Singapore Institute of Technology &amp; University of Glasgow (Joint Programme)</div></div> <span class="whitespace-nowrap italic">Aug 2023 – May 2026</span></div></div><div class="break-inside-avoid text-[11px] print:text-[10px]"><div class="flex flex-wrap items-baseline justify-between gap-2"><div><span class="text-[13px] font-bold print:text-[11px]">Diploma in Electronics and Computer Engineering</span> <span class="ml-1 text-[10px] font-normal">[Graduated with Merit • GPA: 3.65/4.00 • Director's List]</span> <div class="italic">Ngee Ann Polytechnic, Singapore</div></div> <span class="whitespace-nowrap italic">Apr 2018 – Apr 2021</span></div></div><!--]--></div></section> <section class="mt-4 print:mt-3"><h2 class="border-b border-black pb-0.5 text-sm font-bold tracking-wide uppercase print:text-xs">Projects</h2> <div class="mt-2 space-y-3 print:space-y-2"><!--[--><div class="break-inside-avoid text-[11px] print:text-[10px]"><div class="flex flex-wrap items-baseline justify-between gap-2"><div><span class="text-[13px] font-bold print:text-[11px]">SmartAdmin: GenAI Delivery Service Assistant</span> <div class="italic">Industry Capstone Project — MXHL PTE. LTD (uParcel)</div></div> <!--[0--><span class="whitespace-nowrap italic">Sep 2025 – Apr 2026</span><!--]--></div> <!--[0--><ul class="mt-1 list-disc space-y-0.5 pl-5 leading-snug"><!--[--><li>Developed a full-stack GenAI assistant to solve the bottleneck of manual unstructured customer support requests within high-volume logistics operations.</li><li>Architected a GenAI-powered desktop application using Electron.js, integrating a Retrieval-Augmented Generation (RAG) system via LanceDB for enhanced contextual understanding into the core LLM engine.</li><li>Engineered a Playwright-driven Robotic Process Automation (RPA) framework to execute browser-based workflows, implementing Human-in-the-Loop (HITL) safeguards, real-time monitoring, and comprehensive audit trails.</li><li>Successfully automated support task processing with a focus on AI safety and reliability, establishing a robust, auditable deployment system that significantly improved operational efficiency and reduced human error in live logistics environments.</li><!--]--></ul><!--]--></div><div class="break-inside-avoid text-[11px] print:text-[10px]"><div class="flex flex-wrap items-baseline justify-between gap-2"><div><span class="text-[13px] font-bold print:text-[11px]">Smart Agricultural System</span> <div class="italic">University Project — Low-Cost IoT Farming Automation</div></div> <!--[0--><span class="whitespace-nowrap italic">Apr 2025</span><!--]--></div> <!--[0--><ul class="mt-1 list-disc space-y-0.5 pl-5 leading-snug"><!--[--><li>Developed a low-cost, automated environmental monitoring and crop management system to optimize resource usage and improve yield for small-scale agriculture.</li><li>Engineered a distributed IoT architecture using a Raspberry Pi 4 as central Node.js server and multiple Raspberry Pi Pico microcontrollers to interface 7+ specialized sensors (spectrometer, soil moisture, air quality) and actuators (PWM fans, RGB LED lighting, water pumps).</li><li>Implemented a robust communication layer using Bluetooth &amp; MQTT protocols and REST APIs, while building a real-time web dashboard for remote monitoring and rule-based conditional automation.</li><li>Created a modular, secure, and production-ready precision agriculture system that reduced manual labor through automated scheduling and data-driven irrigation, demonstrating the ability to bridge embedded systems with web-scale software.</li><!--]--></ul><!--]--></div><div class="break-inside-avoid text-[11px] print:text-[10px]"><div class="flex flex-wrap items-baseline justify-between gap-2"><div><span class="text-[13px] font-bold print:text-[11px]">EGAPPBox: Refurbishment &amp; Asset Tracker</span> <div class="italic">Diploma Internship Project — Engineering Good Ltd</div></div> <!--[0--><span class="whitespace-nowrap italic">Dec 2020 – Mar 2021</span><!--]--></div> <!--[0--><ul class="mt-1 list-disc space-y-0.5 pl-5 leading-snug"><!--[--><li>Developed a cross-platform desktop application using Electron.js and Node.js for the "Computer Against Covid" program, automatically detecting the host OS (macOS/Windows) to calibrate hardware diagnostics and form generation.</li><li>Engineered a cloud-native backend integration that offloads hardware metadata (model/serial numbers) directly to MongoDB and Google Sheets, enabling real-time remote tracking and automated PDF generation for audit compliance.</li><li>Significantly reduced manual data entry and improved asset transparency, standardizing the refurbishment lifecycle so the Tech Team could track laptop locations and technical status remotely in real time.</li><!--]--></ul><!--]--></div><!--]--></div></section> <section class="mt-4 print:mt-3"><h2 class="border-b border-black pb-0.5 text-sm font-bold tracking-wide uppercase print:text-xs">Skills</h2> <div class="mt-1.5 space-y-1 text-[11px] leading-snug print:text-[10px]"><!--[--><div><span class="font-bold">Programming Languages:</span> Python, TypeScript, JavaScript, Java, C/C++, Kotlin, HTML/CSS</div><div><span class="font-bold">Frameworks &amp; Libraries:</span> Svelte, NestJS, React, React Native, Electron.js, Next.js, Node.js, Express, Flask, Django, Spring Boot</div><div><span class="font-bold">GenAI &amp; Automation:</span> LLM Orchestration, RAG (LanceDB), Playwright RPA, OpenAI, Gemini, OpenRouter</div><div><span class="font-bold">Databases &amp; Infrastructure:</span> PostgreSQL, MySQL, MongoDB, Redis, Docker, Git/GitHub, REST APIs, Linux</div><div><span class="font-bold">Hardware &amp; IoT:</span> Raspberry Pi, ESP32, Arduino, MQTT, Embedded Systems</div><div><span class="font-bold">Languages:</span> English, Chinese (Mandarin), Malay</div><!--]--></div></section></article></div><!--]--><!----><!--]--><!--]--> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_9ny3ud = {
+						base: new URL(".", location).pathname.slice(0, -1),
+						assets: "/myportfolio"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("./app/immutable/entry/start.LI0QWO25.js"),
+						import("./app/immutable/entry/app.BlR85Pw0.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 3],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+	</body>
 </html>

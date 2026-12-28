@@ -1,3 +1,6 @@
 .vscode/
 .idea/
 desktop.ini
+portfolio-src/node_modules/
+portfolio-src/.svelte-kit/
+portfolio-src/build/
