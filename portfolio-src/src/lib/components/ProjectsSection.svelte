@@ -79,15 +79,28 @@
 								{/each}
 							</div>
 
-							<a
-								href={project.link}
-								target="_blank"
-								rel="noopener noreferrer"
-								class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-600 transition-colors hover:text-cyan-500 dark:text-cyan-400 dark:hover:text-cyan-300"
-							>
-								{project.linkLabel ?? 'View Project'}
-								<ArrowUpRight class="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-							</a>
+							<div class="mt-5 flex flex-wrap items-center gap-4">
+								<a
+									href={project.link}
+									target="_blank"
+									rel="noopener noreferrer"
+									class="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-600 transition-colors hover:text-cyan-500 dark:text-cyan-400 dark:hover:text-cyan-300"
+								>
+									{project.linkLabel ?? 'View Project'}
+									<ArrowUpRight class="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+								</a>
+								{#if project.secondaryLink}
+									<a
+										href={project.secondaryLink}
+										target="_blank"
+										rel="noopener noreferrer"
+										class="inline-flex items-center gap-1 text-sm font-medium text-slate-600 transition-colors hover:text-cyan-600 dark:text-slate-400 dark:hover:text-cyan-300"
+									>
+										{project.secondaryLinkLabel ?? 'Store'}
+										<ArrowUpRight class="h-3.5 w-3.5" />
+									</a>
+								{/if}
+							</div>
 						</div>
 					</article>
 				{/each}
@@ -156,15 +169,28 @@
 							{/each}
 						</div>
 
-						<a
-							href={project.link}
-							target="_blank"
-							rel="noopener noreferrer"
-							class="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-cyan-600 hover:text-cyan-500 dark:text-cyan-400 dark:hover:text-cyan-300"
-						>
-							{project.linkLabel ?? 'View Project'}
-							<ArrowUpRight class="h-3.5 w-3.5" />
-						</a>
+						<div class="mt-4 flex flex-wrap items-center gap-3.5">
+							<a
+								href={project.link}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="inline-flex items-center gap-1 text-xs font-semibold text-cyan-600 hover:text-cyan-500 dark:text-cyan-400 dark:hover:text-cyan-300"
+							>
+								{project.linkLabel ?? 'View Project'}
+								<ArrowUpRight class="h-3.5 w-3.5" />
+							</a>
+							{#if project.secondaryLink}
+								<a
+									href={project.secondaryLink}
+									target="_blank"
+									rel="noopener noreferrer"
+									class="inline-flex items-center gap-1 text-xs font-medium text-slate-500 transition-colors hover:text-cyan-600 dark:text-slate-400 dark:hover:text-cyan-300"
+								>
+									{project.secondaryLinkLabel ?? 'Store'}
+									<ArrowUpRight class="h-3 w-3" />
+								</a>
+							{/if}
+						</div>
 					</div>
 				</article>
 			{/each}

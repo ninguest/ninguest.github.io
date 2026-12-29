@@ -29,6 +29,8 @@ export interface ProjectItem {
 	image: string;
 	link: string;
 	linkLabel?: string;
+	secondaryLink?: string;
+	secondaryLinkLabel?: string;
 	description: string;
 	resumeBullets?: string[];
 	tech: string[];
@@ -211,15 +213,75 @@ export const portfolio = {
 
 	projects: [
 		{
+			title: 'ClipBat',
+			subtitle: 'Personal Project — All-in-One Windows Utility & Desktop Mascot',
+			category: 'Personal',
+			period: 'Dec 2026',
+			featured: true,
+			image: 'https://i.ibb.co/27xRNghS/Square310x310-Logo.png',
+			link: 'https://yecheng.qzz.io/project-detail.html?id=clipbat',
+			linkLabel: 'Project Details',
+			secondaryLink: 'https://apps.microsoft.com/store/detail/9NK9L23L7CSJ?cid=DevShareMCLPCS',
+			secondaryLinkLabel: 'Microsoft Store',
+			description:
+				'All-in-one local Windows clipboard manager, auto-detect media downloader, desktop mascot, and offline Moonshine voice typing suite built with Tauri v2, Rust, and Svelte 5.',
+			tech: ['Tauri v2', 'Rust', 'Svelte 5', 'Windows']
+		},
+		{
+			title: 'Discora',
+			subtitle: 'Personal Project — Self-Hosted Discord Music Bot & Audio Manager',
+			category: 'Personal',
+			period: 'Dec 2026',
+			image: 'https://i.ibb.co/DHdwnQDG/icon.png',
+			link: 'https://yecheng.qzz.io/project-detail.html?id=discora',
+			linkLabel: 'Project Details',
+			secondaryLink: 'https://apps.microsoft.com/detail/9NJ6VVWVT9DL',
+			secondaryLinkLabel: 'Microsoft Store',
+			description:
+				'Lightweight, self-hosted local Discord music bot and desktop audio manager for Windows with encrypted token storage and local/stream playback.',
+			tech: ['Tauri v2', 'Rust', 'Svelte 5', 'Discord', 'FFmpeg']
+		},
+		{
+			title: 'GitLab Pipeliner',
+			subtitle: 'Personal Project — Real-Time GitLab CI/CD Desktop Monitor',
+			category: 'Personal',
+			featured: true,
+			period: 'Oct 2026',
+			image: 'https://i.ibb.co/wZcn79nK/gitlab-pipeline.png',
+			link: 'https://yecheng.qzz.io/project-detail.html?id=gitlab-pipeliner',
+			linkLabel: 'Project Details',
+			secondaryLink: 'https://apps.microsoft.com/detail/9ph4r1gtd6jq',
+			secondaryLinkLabel: 'Microsoft Store',
+			description:
+				'Native Windows desktop workspace for monitoring GitLab CI/CD pipelines, streaming ANSI-highlighted job logs in real time, and triggering runs with native notifications.',
+			tech: ['Tauri v2', 'Svelte 5', 'GitLab CI', 'Windows']
+		},
+		{
+			title: 'MirrorAnd',
+			subtitle: 'Personal Project — Android Screen Mirroring & Scrcpy GUI',
+			category: 'Personal',
+			featured: true,
+			period: 'Aug 2026',
+			image:
+				'https://store-images.s-microsoft.com/image/apps.56158.13967346191015909.6ff85fdc-cc0a-4210-bd64-c2f12eb6cdce.0bfdf337-9e12-4128-8623-61f25c383cbb',
+			link: 'https://yecheng.qzz.io/project-detail.html?id=mirrorand',
+			linkLabel: 'Project Details',
+			secondaryLink: 'https://apps.microsoft.com/detail/9n1xv6ckbphd',
+			secondaryLinkLabel: 'Microsoft Store',
+			description:
+				'Modern, ultra-low latency Android screen mirroring and ADB device management GUI for Windows powered by Scrcpy.',
+			tech: ['Scrcpy', 'ADB', 'Android', 'Windows']
+		},
+		{
 			title: 'SmartAdmin: GenAI Delivery Service Assistant',
 			subtitle: 'Industry Capstone Project — MXHL PTE. LTD (uParcel)',
 			category: 'Internship',
-			featured: true,
+			featured: false,
 			showOnResume: true,
 			period: 'Sep 2025 – Apr 2026',
 			image: 'images/uparcelai.png',
 			link: 'https://uparcelchengz.github.io/smartadmin/app/',
-			linkLabel: 'Live Demo',
+			linkLabel: 'Intro Page',
 			description:
 				'Full-stack GenAI desktop assistant combining RAG (LanceDB) and Playwright RPA with Human-in-the-Loop safeguards to automate unstructured logistics support tickets.',
 			resumeBullets: [
@@ -234,7 +296,7 @@ export const portfolio = {
 			title: 'Smart Agricultural System',
 			subtitle: 'University Project — Low-Cost IoT Farming Automation',
 			category: 'University',
-			featured: true,
+			featured: false,
 			showOnResume: true,
 			period: 'Apr 2025',
 			image: 'images/smartagri.jpg',
@@ -249,18 +311,6 @@ export const portfolio = {
 				'Created a modular, secure, and production-ready precision agriculture system that reduced manual labor through automated scheduling and data-driven irrigation, demonstrating the ability to bridge embedded systems with web-scale software.'
 			],
 			tech: ['Raspberry Pi', 'MQTT', 'Node.js', 'IoT']
-		},
-		{
-			title: 'Endfield Minimaki',
-			subtitle: 'Personal Project — Android Game Companion App',
-			category: 'Personal',
-			featured: true,
-			image: 'images/endfieldminimakiicon.png',
-			link: 'https://endfield-minimaki.pages.dev/',
-			linkLabel: 'Visit Site',
-			description:
-				'Lightweight mobile wiki & reference companion Android app built for Arknights: Endfield players with fast offline-friendly browsing.',
-			tech: ['Android', 'Mobile', 'Web']
 		},
 		{
 			title: 'EGAPPBox: Refurbishment & Asset Tracker',
